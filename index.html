@@ -66,9 +66,10 @@
     .qa-a{opacity:.95;line-height:1.6}
 
     /* Badge CTA */
+    .kickstartContainer {display:flex; justify-content:center;}
     .badge{display:inline-block;position:relative;background:linear-gradient(45deg,var(--cyan),var(--green),var(--orange),var(--cyan));background-size:300% 300%;
       animation:badgeGlow 6s ease-in-out infinite;padding:22px 42px;border-radius:60px;font-weight:800;font-size:1.2rem;color:#000;text-align:center;overflow:hidden;
-      box-shadow:0 0 24px rgba(0,212,255,.38),0 0 50px rgba(0,212,255,.18);cursor:pointer;margin-top:54px;text-decoration:none}
+      box-shadow:0 0 24px rgba(0,212,255,.38),0 0 50px rgba(0,212,255,.18);cursor:pointer;text-decoration:none}
     .badge::before{content:'🚀';position:absolute;left:16px;top:50%;transform:translateY(-50%)}
     .badge::after{content:'';position:absolute;inset:0;left:-100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:badgeSweep 3s ease-in-out infinite}
     @keyframes badgeGlow{0%,100%{background-position:0% 50%}33%{background-position:100% 50%}66%{background-position:200% 50%}}
@@ -151,7 +152,7 @@
     .trust-card p{font-size:1.05rem;opacity:.95}
 
     /* Adventures */
-    .adventures{padding:70px 0}
+    .adventures{padding:70px 0 50px}
     .adventures .headline-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
     .adventures .headline-wrap{display:flex;justify-content:center;flex:1}
     .adventures h2{text-align:center;margin-bottom:12px;font-size:2.7rem;display:inline-block;position:relative}
@@ -307,7 +308,6 @@
         </div>
       </div>
 
-      <a class="badge neon-glow" href="/founders">&nbsp;Kickstart Our Launch (Founding Member Package) ONE TIME — $7.99🚀</a>
     </div>
   </section>
 
@@ -575,14 +575,16 @@
     </div>
   </section>
 
+  <div class="kickstartContainer">
+    <a class="badge neon-glow" href="/founders">&nbsp;Kickstart Our Launch (Founding Member Package) ONE TIME — $7.99🚀</a>
+  </div>
   <!-- Footer -->
   <footer>
     <div class="container">
       <div class="social">
-        <a href="#" class="s-icon glass neon-glow">📷</a>
-        <a href="#" class="s-icon glass neon-glow">🎵</a>
-        <a href="#" class="s-icon glass neon-glow">🐦</a>
-        <a href="#" class="s-icon glass neon-glow">📺</a>
+        <a href="https://www.facebook.com/share/1FK7fnBAw3/?mibextid=wwXIfr" class="s-icon glass neon-glow"><img width="48" height="48" src="https://img.icons8.com/color/48/facebook-new.png" alt="facebook-new"/></a>
+        <a href="https://www.instagram.com/abetterrent?igsh=Y2d6Z3l5NWY0eWY4&utm_source=qr" class="s-icon glass neon-glow"><img width="48" height="48" src="https://img.icons8.com/fluency/48/instagram-new.png" alt="instagram-new"/></a>
+        <a href="https://www.linkedin.com/in/abetterrent?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" class="s-icon glass neon-glow"><img width="48" height="48" src="https://img.icons8.com/color/48/linkedin.png" alt="linkedin"/></a>
       </div>
       <p><strong><em>A Better Rent LLC is a connection-based communication platform ONLY. A Better Rent LLC does not broker, own, or insure arrangements.&nbsp;</em></strong></p>
     </div>

@@ -303,6 +303,162 @@ footer{text-align:center;padding:44px 0;border-top:1px solid var(--border);margi
   /* Optional: keep the bubble from overlapping tight layouts */
   .perks-bubble{top:10px;right:10px}
 }
+/* =======================
+   Legal Modal (Privacy/Terms)
+   ======================= */
+.legal-overlay{
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  background:rgba(0,0,0,.62);
+  backdrop-filter:blur(10px);
+}
+
+.legal-overlay.show{ display:flex; }
+
+.legal-modal{
+  width:min(920px, 100%);
+  max-height:min(78vh, 760px);
+  display:flex;
+  flex-direction:column;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(12,12,12,.78);
+  border:1px solid rgba(0,212,255,.28);
+  box-shadow:0 30px 100px rgba(0,0,0,.7);
+  transform:translateY(10px) scale(.98);
+  opacity:0;
+  transition:transform .22s ease, opacity .22s ease;
+}
+
+.legal-overlay.show .legal-modal{
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
+
+.legal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 18px;
+  background:
+    radial-gradient(120% 120% at 10% 0%, rgba(0,212,255,.18), rgba(0,0,0,0) 55%),
+    radial-gradient(120% 120% at 100% 10%, rgba(46,204,113,.14), rgba(0,0,0,0) 55%),
+    rgba(255,255,255,.02);
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+
+.legal-left{ display:flex; flex-direction:column; gap:2px; }
+
+.legal-title{
+  font-weight:900;
+  font-size:1.15rem;
+  background:linear-gradient(135deg,var(--cyan),var(--green),var(--orange));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.legal-subtitle{
+  font-size:.9rem;
+  color:rgba(255,255,255,.65);
+}
+
+.legal-close{
+  width:40px;height:40px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  cursor:pointer;
+  transition:.2s;
+}
+.legal-close:hover{ transform:translateY(-1px); border-color:rgba(0,212,255,.35); }
+
+.legal-tabs{
+  display:flex;
+  gap:10px;
+  padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.02);
+}
+
+.legal-tab{
+  flex:1;
+  padding:12px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  cursor:pointer;
+  font-weight:800;
+  transition:.2s;
+}
+.legal-tab:hover{ border-color:rgba(0,212,255,.28); transform:translateY(-1px); }
+.legal-tab.active{
+  border-color:rgba(0,212,255,.42);
+  background:linear-gradient(135deg, rgba(0,212,255,.18), rgba(46,204,113,.14));
+  box-shadow:0 10px 26px rgba(0,212,255,.10);
+}
+
+.legal-body{
+  padding:18px 18px 12px;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  color:rgba(255,255,255,.92);
+  line-height:1.6;
+}
+
+.legal-body h3{
+  margin:4px 0 10px;
+  font-size:1.25rem;
+  font-weight:900;
+}
+.legal-body p{ margin:0 0 10px; color:rgba(255,255,255,.78); }
+
+.legal-body ul{
+  margin:10px 0 0 18px;
+  padding:0;
+}
+.legal-body li{
+  margin:10px 0;
+  color:rgba(255,255,255,.86);
+}
+.legal-body li strong{ color:#fff; }
+
+.legal-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px 18px;
+  border-top:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.02);
+}
+
+.legal-footnote{ font-size:.85rem; color:rgba(255,255,255,.60); }
+
+.legal-ok{
+  padding:10px 14px;
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
+  font-weight:900;
+  color:#000;
+  background:linear-gradient(135deg,var(--cyan),var(--green),var(--orange));
+  box-shadow:0 10px 26px rgba(0,212,255,.18);
+}
+
+@media (max-width:480px){
+  .legal-modal{ max-height:calc(100vh - 140px); }
+  .legal-tabs{ flex-direction:column; }
+}
+@media (prefers-reduced-motion:reduce){
+  .legal-modal{ transition:none; }
+}
 </style>
 </head>
 
@@ -491,13 +647,39 @@ footer{text-align:center;padding:44px 0;border-top:1px solid var(--border);margi
 <footer role="contentinfo">
   <div class="container">
     <nav class="footer-nav" aria-label="Footer">
-      <a href="/legal/privacy">Privacy Policy</a>
-      <a href="/legal/terms">Terms</a>
-      <a href="mailto:chris.karl@abetterrent.com">Contact</a>
+      <a href="/legal/privacy" data-legal="privacy">Privacy Policy</a>
+      <a href="/legal/terms" data-legal="terms">Terms</a>
+      <a href="mailto:ABetterRent@gmail.com">Contact</a>
     </nav>
     <p class="copy">© 2025 A Better Rent LLC — Promotes connections, not transactions.</p>
   </div>
 </footer>
+
+<!-- Legal Modal -->
+<div id="legalOverlay" class="legal-overlay" aria-hidden="true">
+  <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle" tabindex="-1">
+    <div class="legal-head">
+      <div class="legal-left">
+        <div id="legalTitle" class="legal-title">Legal</div>
+        <div class="legal-subtitle">A Better Rent, LLC</div>
+      </div>
+
+      <button id="legalClose" class="legal-close" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="legal-tabs" role="tablist" aria-label="Legal tabs">
+      <button id="tabPrivacy" class="legal-tab active" type="button" role="tab" aria-selected="true">🔒 Privacy Policy</button>
+      <button id="tabTerms" class="legal-tab" type="button" role="tab" aria-selected="false">📜 Terms of Use</button>
+    </div>
+
+    <div id="legalBody" class="legal-body" role="document"></div>
+
+    <div class="legal-footer">
+      <span class="legal-footnote">Last updated: 2025</span>
+      <button id="legalOk" class="legal-ok" type="button">Done</button>
+    </div>
+  </div>
+</div>
 
 <script src="https://js.stripe.com/v3"></script>
 <script>
@@ -700,7 +882,7 @@ form.addEventListener('submit', async (e)=>{
     console.error(err);
     // IMPORTANT: do not trap user in Step2 on error
     resetCheckoutState({ keepEmail:true });
-    setStatus(statusMessage,'Could not start Checkout. Please try again.','error');
+    setStatus(statusMessage,'Could not start checkout, please try again.','error');
     ctaButton.disabled=false;
     ctaButton.textContent='Continue to Secure Checkout →';
     showOnly('step1');
@@ -1178,6 +1360,125 @@ function boot(){
 boot();
 })();
 </script>
+
+<script>
+(function(){
+  const overlay = document.getElementById('legalOverlay');
+  const modal   = overlay?.querySelector('.legal-modal');
+  const body    = document.getElementById('legalBody');
+  const closeBtn= document.getElementById('legalClose');
+  const okBtn   = document.getElementById('legalOk');
+  const tabPrivacy = document.getElementById('tabPrivacy');
+  const tabTerms   = document.getElementById('tabTerms');
+
+  if(!overlay || !modal || !body || !closeBtn || !okBtn || !tabPrivacy || !tabTerms) return;
+
+  const PRIVACY_HTML = `
+    <h3>🔒 A Better Rent, LLC — Privacy Policy</h3>
+    <ul>
+      <li><strong>A Better Rent, LLC is a connection-based communication platform</strong> that facilitates introductions only between verified members.</li>
+      <li>We collect minimal personal information (such as name and email) solely to manage accounts, communicate updates, and support verification.</li>
+      <li>We do not sell, rent, or trade personal data to third parties.</li>
+      <li>Any introductions, communications, or arrangements between members occur privately and independently, outside the platform’s scope.</li>
+      <li>We do not process payments, set terms, insure arrangements, or act as a rental broker or insuring intermediary.</li>
+      <li>Any contribution or compensation between users is voluntary, off-platform, and not monitored or guaranteed by A Better Rent.</li>
+      <li>Users are responsible for their own interactions and are encouraged to communicate clearly and exercise good judgment.</li>
+      <li>We may use basic analytics and security tools to maintain platform performance and prevent misuse.</li>
+      <li>A Better Rent is intended for users 18 years and older.</li>
+      <li>This policy may be updated as the platform evolves; continued use indicates acceptance of updates.</li>
+    </ul>
+  `;
+
+  const TERMS_HTML = `
+    <h3>📜 A Better Rent, LLC — Terms of Use</h3>
+    <ul>
+      <li><strong>A Better Rent, LLC operates as a connection-based communication platform</strong> designed to facilitate introductions only between verified members.</li>
+      <li>The platform’s purpose is to help people discover, connect, and collaborate locally through shared experiences and mutual goodwill.</li>
+      <li>A Better Rent does not broker, rent, lease, insure, manage, or guarantee any transactions, arrangements, or outcomes between users.</li>
+      <li>All interactions, communications, and arrangements between members occur privately and independently, outside the platform’s scope.</li>
+      <li>A Better Rent does not process payments, set prices, negotiate terms, or act as an insuring intermediary for any exchange.</li>
+      <li>Any contribution, compensation, or gesture of appreciation between users is voluntary, off-platform, and not monitored or enforced by A Better Rent.</li>
+      <li>Users participate at their own discretion and assume full responsibility for their actions, decisions, and outcomes.</li>
+      <li>Users are encouraged to communicate clearly, exercise good judgment, and establish mutual understanding when connecting with others.</li>
+      <li>A Better Rent does not own, store, deliver, or take custody of any items, spaces, or experiences shared between users.</li>
+      <li>The platform is intended for users 18 years of age or older.</li>
+      <li>By using A Better Rent, users agree that the company is not liable for disputes, damages, losses, injuries, or claims arising from member-to-member interactions, to the fullest extent permitted by law.</li>
+      <li>A Better Rent may modify, suspend, or update the platform or these Terms at any time; continued use constitutes acceptance of updates.</li>
+      <li>These Terms are governed by the laws of the State of Florida, where A Better Rent, LLC is registered.</li>
+    </ul>
+  `;
+
+  let lastFocus = null;
+
+  function setActive(which){
+    const isPrivacy = which === 'privacy';
+    tabPrivacy.classList.toggle('active', isPrivacy);
+    tabTerms.classList.toggle('active', !isPrivacy);
+    tabPrivacy.setAttribute('aria-selected', String(isPrivacy));
+    tabTerms.setAttribute('aria-selected', String(!isPrivacy));
+    body.innerHTML = isPrivacy ? PRIVACY_HTML : TERMS_HTML;
+    body.scrollTop = 0;
+  }
+
+  function openLegal(which){
+    lastFocus = document.activeElement;
+    setActive(which);
+
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden','false');
+
+    // focus close button
+    setTimeout(()=>closeBtn.focus(), 0);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLegal(){
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // Close on overlay click (but not when clicking inside modal)
+  overlay.addEventListener('mousedown', (e)=>{
+    if(e.target === overlay) closeLegal();
+  });
+
+  // Close on ESC
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && overlay.classList.contains('show')) closeLegal();
+  });
+
+  // Simple focus trap
+  overlay.addEventListener('keydown', (e)=>{
+    if(e.key !== 'Tab') return;
+    const focusables = overlay.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+    if(!focusables.length) return;
+    const first = focusables[0];
+    const last  = focusables[focusables.length - 1];
+    if(e.shiftKey && document.activeElement === first){ last.focus(); e.preventDefault(); }
+    else if(!e.shiftKey && document.activeElement === last){ first.focus(); e.preventDefault(); }
+  });
+
+  closeBtn.addEventListener('click', closeLegal);
+  okBtn.addEventListener('click', closeLegal);
+
+  tabPrivacy.addEventListener('click', ()=>setActive('privacy'));
+  tabTerms.addEventListener('click', ()=>setActive('terms'));
+
+  // Intercept footer links
+  document.addEventListener('click', (e)=>{
+    const a = e.target.closest('a[data-legal]');
+    if(!a) return;
+    e.preventDefault();
+    const which = a.getAttribute('data-legal');
+    openLegal(which === 'terms' ? 'terms' : 'privacy');
+  });
+
+})();
+</script>
+
 
 </body>
 </html>
